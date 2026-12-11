@@ -1,4 +1,4 @@
-pending: steps 1-7 passed in LibreOffice and Google Sheets (Claude, 11 Dec); Kyle to run step 8 in real Excel (Windows and Mac), then replace this line with `pass` or `fail: <what broke>`
+pending: steps 1-7 passed in LibreOffice and Google Sheets, and the Mac check passed in Apple Numbers (Claude, 11 Dec); still untested in real Excel (Windows or Mac), then replace this line with `pass` or `fail: <what broke>`
 
 # Test log - Contractor Job Costing & Estimate Tracker v1, 11 Dec 2026
 
@@ -29,7 +29,7 @@ Steps 1-6 were driven in LibreOffice Calc by script (`_tools/walk_test.py`: copy
 | 5. Insert a row mid-Estimates | pass with the known limit: the blank row has no formulas; copying the row above in makes it calculate, and totals pick it up |
 | 6. Mark JOB-004 Done | pass: History shows Cabinets & trim 1.21x; the 28-hr cabinet line on Estimates now suggests 34 hrs; Dashboard revenue $26,259.63, profit $4,190.63, owed $27,549.95 |
 | 7. Google Sheets | pass: the file was uploaded with no stored results and converted to a Google Sheet. Sheets computed every Jobs, Dashboard, History and Job Report value and they match LibreOffice to the cent (JOB-001 $7,433.28 / $1,054.28 / 14.2%; JOB-002 $12,723.60, owed $8,723.60). Dropdowns and red flags were not seen through the reader; worth a glance when Kyle opens it |
-| 8. Excel for Mac / Windows | not run: needs Kyle's hands |
+| 8. Mac | Kyle's Mac has no Excel, so Claude opened the file in Apple Numbers on it instead. Changing labor cost to $55 updated JOB-001's quote to $8,108 and the Dashboard live; red margin flags and the Job Report work. Found and fixed below: History factors and Job Report flags were frozen. Excel itself (Windows or Mac) is still untested |
 
 ### Bugs found and fixed
 
@@ -37,7 +37,10 @@ Steps 1-6 were driven in LibreOffice Calc by script (`_tools/walk_test.py`: copy
 2. **Done jobs with no Finish date dropped out of the Dashboard's monthly table silently.** The Dashboard now counts them ("Done jobs with no finish date") in red, and Start Here step 8 says to fill in the Finish date.
 3. **A quote still being estimated showed 100% margin and a balance due.** JOB-003 read $1,289 profit at 100%. While a job is Estimating, Profit now shows planned profit at the quote ($294, 22.8%, red because it is under the 25% target), and Balance due stays blank until the job is won. Lost jobs show neither.
 
-All three are in `_tools/make_tracker.py`; the rebuilt file recalculates with 0 errors.
+4. **Apple Numbers froze History and the Job Report.** Numbers has no `N()` function, so it replaced those formulas with fixed numbers on import: History stopped learning and the "Over budget" flags stopped updating. They now use plain IF tests. Numbers also printed "Takes 25.00x% longer" because it carries a cell's number format into text, so the percentage now goes through `FIXED()`. Rechecked in Numbers before the `FIXED()` change: History and Job Report recalculate. Not yet seen in Numbers: the `FIXED()` wording.
+5. **Numbers drops dropdown lists** (Status, Job ID, Phase, Type). You type the value instead. Start Here now says so. Not fixable from the file side.
+
+All five are in `_tools/make_tracker.py`; the rebuilt file recalculates with 0 errors.
 
 ## Manual tests for Kyle (about 20 minutes)
 

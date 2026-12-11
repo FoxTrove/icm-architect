@@ -179,12 +179,12 @@ for i, r in enumerate(range(5, 35)):
     H[f"A{r}"] = f'=IF(Settings!$D${4+i}="","",Settings!$D${4+i})'
     H[f"B{r}"] = f'=IF($A{r}="","",SUMIFS({E_HRS},{E_PH},$A{r},{E_STAT},"Done"))'
     H[f"C{r}"] = f'=IF($A{r}="","",SUMIFS({A_HRS},{A_PH},$A{r},{A_STAT},"Done"))'
-    H[f"D{r}"] = f'=IF(OR($A{r}="",N($B{r})=0,N($C{r})=0),"",$C{r}/$B{r})'
-    H[f"E{r}"] = (f'=IF($A{r}="","",IF($D{r}="","No finished jobs yet",IF($D{r}>1.05,"Takes "&TEXT($D{r}-1,"0%")&" longer than you estimate",'
-                  f'IF($D{r}<0.95,"Takes "&TEXT(1-$D{r},"0%")&" less time than you estimate","On target"))))')
+    H[f"D{r}"] = f'=IF($A{r}="","",IF(OR($B{r}=0,$C{r}=0),"",$C{r}/$B{r}))'
+    H[f"E{r}"] = (f'=IF($A{r}="","",IF($D{r}="","No finished jobs yet",IF($D{r}>1.05,"Takes "&FIXED(($D{r}-1)*100,0)&"%"&" longer than you estimate",'
+                  f'IF($D{r}<0.95,"Takes "&FIXED((1-$D{r})*100,0)&"%"&" less time than you estimate","On target"))))')
     H[f"F{r}"] = f'=IF($A{r}="","",(1+{TAX})*SUMIFS({E_COST},{E_PH},$A{r},{E_TYPE},"Material",{E_STAT},"Done"))'
     H[f"G{r}"] = f'=IF($A{r}="","",SUMIFS({A_COST},{A_PH},$A{r},{A_TYPE},"Material",{A_STAT},"Done"))'
-    H[f"H{r}"] = f'=IF(OR($A{r}="",N($F{r})=0,N($G{r})=0),"",$G{r}/$F{r})'
+    H[f"H{r}"] = f'=IF($A{r}="","",IF(OR($F{r}=0,$G{r}=0),"",$G{r}/$F{r}))'
 
 # ---------------- Job Report ----------------
 R = sheet("Job Report", "Job Report", "Pick a job in B4 to see estimate vs actual by phase.")
@@ -210,8 +210,8 @@ for i, r in enumerate(range(hr + 1, hr + 31)):
     R[f"D{r}"] = f'=IF($A{r}="","",SUMIFS({E_COST},{E_JOB},$B$4,{E_PH},$A{r})+{TAX}*SUMIFS({E_COST},{E_JOB},$B$4,{E_PH},$A{r},{E_TYPE},"Material"))'
     R[f"E{r}"] = f'=IF($A{r}="","",SUMIFS({A_COST},{A_JOB},$B$4,{A_PH},$A{r}))'
     R[f"F{r}"] = f'=IF($A{r}="","",$E{r}-$D{r})'
-    R[f"G{r}"] = f'=IF(OR($A{r}="",N($D{r})=0),"",$F{r}/$D{r})'
-    R[f"H{r}"] = f'=IF($A{r}="","",IF(AND(N($D{r})=0,N($E{r})>0),"Not in the estimate",IF(N($G{r})>0.1,"Over budget","")))'
+    R[f"G{r}"] = f'=IF($A{r}="","",IF($D{r}=0,"",$F{r}/$D{r}))'
+    R[f"H{r}"] = f'=IF($A{r}="","",IF(AND($D{r}=0,$E{r}>0),"Not in the estimate",IF($G{r}="","",IF($G{r}>0.1,"Over budget",""))))'
     for col, fmt in zip("ABCDEFGH", ["General", HRS, HRS, MONEY0, MONEY0, MONEY0, PCT, "General"]):
         R[f"{col}{r}"].number_format = fmt; R[f"{col}{r}"].font = BF; R[f"{col}{r}"].border = BOX; R[f"{col}{r}"].fill = AUTO
 t = hr + 31
@@ -229,7 +229,7 @@ for c in "BCDEF": D.column_dimensions[c].width = 15
 JE, JL, JN, JH, JT = (f"Jobs!$E${JR1}:$E${JR2}", f"Jobs!$L${JR1}:$L${JR2}", f"Jobs!$N${JR1}:$N${JR2}",
                       f"Jobs!$H${JR1}:$H${JR2}", f"Jobs!$T${JR1}:$T${JR2}")
 kpis = [
-    ("Jobs quoted (all statuses)", f'=COUNTA({JE})-COUNTBLANK({JE})+COUNTBLANK({JE})-ROWS({JE})+COUNTIF({JE},"?*")', "0"),
+    ("Jobs quoted (all statuses)", f'=COUNTA({JE})', "0"),
     ("Win rate (won ÷ decided)", f'=IFERROR((COUNTIF({JE},"Won")+COUNTIF({JE},"In progress")+COUNTIF({JE},"Done"))/(COUNTIF({JE},"Won")+COUNTIF({JE},"In progress")+COUNTIF({JE},"Done")+COUNTIF({JE},"Lost")),"")', PCT),
     ("Revenue from finished jobs (all time)", f'=SUMIFS({JL},{JE},"Done")', MONEY0),
     ("Profit from finished jobs (all time)", f'=SUMIFS({JN},{JE},"Done")', MONEY0),
@@ -240,7 +240,7 @@ kpis = [
 for i, (lab, f, fmt) in enumerate(kpis, 5):
     D[f"A{i}"] = lab; D[f"A{i}"].font = BF
     D[f"B{i}"] = f; D[f"B{i}"].number_format = fmt; D[f"B{i}"].font = BOLD; D[f"B{i}"].fill = AUTO; D[f"B{i}"].border = BOX
-D["B5"] = f'=COUNTIF({JE},"?*")'
+D["B5"] = f'=COUNTA({JE})'
 mr = 14
 for i, h in enumerate(["Month (by finish date)", "Jobs finished", "Revenue", "Profit", "Margin"]):
     c = D.cell(row=mr, column=i + 1, value=h); c.font = HF; c.fill = HEAD; c.border = BOX
@@ -282,7 +282,7 @@ lines = [
     ("Colours and rules", True),
     ("Cream cells: you type here. Grey cells: calculated, don't type over them. Blue text in Settings: your numbers.", False),
     ("Add new lines at the bottom of any sheet (each sheet has room for thousands). Sorting and filtering are safe: totals match by Job ID and Phase, not by row position.", False),
-    ("Works in Excel (Windows and Mac) and Google Sheets. No macros.", False),
+    ("Works in Excel (Windows and Mac), Google Sheets and Apple Numbers (in Numbers, type statuses and phases instead of picking from a list). No macros.", False),
 ]
 for i, (t, b) in enumerate(lines, 4):
     c = st[f"B{i}"]; c.value = t; c.font = Font(name=F, size=12 if b else 10, bold=b, color="1F3A5F" if b else "000000")
