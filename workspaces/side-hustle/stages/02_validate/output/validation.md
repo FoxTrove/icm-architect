@@ -30,7 +30,7 @@ Searches for "job costing" return about 450 active ads, nearly all software (Ser
 
 - By the video's rules alone, **debt payoff wins**: the only candidate that passes every gate, as long as it's sold off Etsy with paid ads at $9 to $25.
 - **Contractor templates fail one gate, and what the failure tells us matters**: they sell through Etsy search (two shops near 3,000 sales), not through Facebook ads. That fits Kyle's plan of no paid ads, but it breaks the video's rule.
-- Pick: **pending Kyle's choice**. Recommendation is the contractor tracker sold through Etsy search and LinkedIn, with debt payoff as the fallback. See `_shared/recommendation.md`.
+- Pick: **Contractor Job Costing & Estimate Tracker**, chosen by Kyle on 11 Dec 2026. It sells through Etsy search and LinkedIn; debt payoff is the fallback. See `_shared/recommendation.md`.
 
 ## Ads worth modelling (for 05)
 

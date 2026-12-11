@@ -1,7 +1,7 @@
 ---
 title: Contractor Job Costing & Estimate Tracker
 description: small contractors and trades price jobs and see what each job really made, in Excel or Google Sheets
-status: shortlisted
+status: picked
 ---
 
 # Contractor Job Costing & Estimate Tracker - price the job, then prove it made money
@@ -31,4 +31,4 @@ These become features: a table that survives inserting and sorting, a light file
 
 ## Notes
 
-Shortlisted in run 1. G6 fails. Kyle's call (pending) is whether that's acceptable for Etsy-search plus LinkedIn sales with no paid ads.
+Shortlisted in run 1; G6 fails. Kyle picked it on 11 Dec 2026, to be sold through Etsy search and LinkedIn with no paid ads.

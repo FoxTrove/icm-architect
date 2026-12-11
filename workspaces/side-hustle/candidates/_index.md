@@ -5,5 +5,5 @@
 - [Cleaning Business Templates](cleaning-business-templates.md) - quotes, clients and profit for house-cleaning businesses (rejected: thin proof, under $20 (fails G1 and G2 for now))
 - [Client Pipeline Tracker](client-pipeline-tracker.md) - freelancers and agencies track leads to signed work without a CRM (idea)
 - [Debt Payoff Planner](debt-payoff-planner.md) - people with several debts get a payoff date, snowball or avalanche (shortlisted)
-- [Contractor Job Costing & Estimate Tracker](job-profit-tracker.md) - small contractors and trades price jobs and see what each job really made, in Excel or Google Sheets (shortlisted)
+- [Contractor Job Costing & Estimate Tracker](job-profit-tracker.md) - small contractors and trades price jobs and see what each job really made, in Excel or Google Sheets (picked)
 - [Small Business Bookkeeping Spreadsheet](small-business-bookkeeping.md) - income, expenses and profit and loss for small businesses (rejected: saturated, most listings $1 to $15 after discounts (fails G2))

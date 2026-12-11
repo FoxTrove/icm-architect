@@ -2,7 +2,7 @@
 
 ## The pick
 
-**Sell a Contractor Job Costing & Estimate Tracker for small contractors and trades on Etsy, plus a direct page for Kyle's LinkedIn traffic. No paid ads.** Kyle still has to confirm this choice.
+**Sell a Contractor Job Costing & Estimate Tracker for small contractors and trades on Etsy, plus a direct page for Kyle's LinkedIn traffic. No paid ads.** Kyle confirmed it on 11 Dec 2026.
 
 The research in `stages/01_find/output/` and `stages/02_validate/output/` (run 1, 11 Dec 2026) found:
 
@@ -21,7 +21,7 @@ Competitors' bad reviews give the features to build: it survives adding and sort
 
 | When | Do | Stage | Done when |
 |---|---|---|---|
-| Week 1 | Etsy research and Meta Ad Library check (**done 11 Dec**) | 01_find, 02_validate | Kyle confirms the pick |
+| Week 1 | Etsy research and Meta Ad Library check (**done 11 Dec**) | 01_find, 02_validate | pick confirmed 11 Dec |
 | Week 2 | Low-star reviews and Reddit; pick one launch buyer | 03_buyer | buyer and feature list approved |
 | Week 2 | Claude builds it; Kyle tests with real job data in Excel and Google Sheets | 04_build | test log passes |
 | Week 3 | Etsy shop (separate name), listing, 5 preview images, walkthrough video; direct checkout page; first LinkedIn post | 05_launch | listing is live |
