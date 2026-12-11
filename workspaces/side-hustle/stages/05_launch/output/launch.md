@@ -18,6 +18,8 @@ Buyer: small remodeler, handyman or trade, 1 to 5 people, losing money on estima
 | `images/04-dashboard.jpg` | photo 4: profit by month, money owed |
 | `images/05-inside.jpg` | photo 5: what you get, works in Excel and Google Sheets |
 
+**Use `images-3d/` for Etsy** (same five, tilted in 3D on a desk scene made in Higgsfield; the sheet is the real render, so every number is exact; built by `_tools/make_3d_images.js`). The flat originals in `images/` are the fallback.
+
 Images are 2700 x 2025 (4:3), under 1 MB each, built from the real file with sample jobs (rebuild: render scripts in the session scratchpad, numbers come from the workbook).
 
 ## Etsy listing
