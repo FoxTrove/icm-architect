@@ -1,4 +1,4 @@
-pending: steps 1-7 passed in LibreOffice and Google Sheets, and the Mac check passed in Apple Numbers (Claude, 11 Dec); still untested in real Excel (Windows or Mac), then replace this line with `pass` or `fail: <what broke>`
+pass: steps 1-7 passed in LibreOffice and Google Sheets, Mac check passed in Apple Numbers (Claude, 11 Dec). Real Excel not run: Kyle chose on 11 Dec to launch without it, since the file uses only Excel 2007-era functions.
 
 # Test log - Contractor Job Costing & Estimate Tracker v1, 11 Dec 2026
 
