@@ -24,7 +24,7 @@ story = [
       "Won it? Set the status to Won, then In progress. The estimate is now the job's budget, with nothing to retype.",
       "<b>Actuals</b>: log crew hours and receipts by job and phase as you go. <b>Change Orders</b>: log every extra and mark it Yes when the client approves. <b>Payments</b>: log deposits and progress payments.",
       "<b>Job Report</b>: pick the job to see estimate vs actual by phase. Red means over budget.",
-      "Finished? Set the status to <b>Done</b>."]),
+      "Finished? Set the status to <b>Done</b> and fill in the Finish date, so the job lands in the right month on the Dashboard."]),
   Paragraph("Why your estimates get better", H2),
   Paragraph("<b>History</b> compares estimated and actual hours on every Done job, phase by phase, for example \"Framing takes 50% longer than you estimate\". On Estimates, each labor line shows that factor and suggests padded hours. After a few jobs, your quotes stop coming in low.", B),
   Paragraph("Rules of thumb", H2),

@@ -98,7 +98,7 @@ J = sheet("Jobs", "Jobs", "One row per job. Type in the cream columns; grey colu
 JR1, JR2 = 5, 304
 jcols = ["Job ID", "Client", "Job / address", "Trade", "Status", "Quote date", "Start", "Finish",
          "Est. cost", "Est. price (quote)", "Approved change orders", "Contract total", "Actual cost to date",
-         "Profit (so far, until Done)", "Margin", "Est. labor hours", "Actual labor hours", "Hours over (+) / under (-)", "Received", "Balance due"]
+         "Profit (planned while Estimating; so far until Done)", "Margin", "Est. labor hours", "Actual labor hours", "Hours over (+) / under (-)", "Received", "Balance due"]
 header(J, 4, jcols, [10, 16, 24, 12, 12, 11, 11, 11, 12, 12, 12, 12, 12, 12, 9, 10, 10, 11, 12, 12])
 body(J, JR1, JR2, 20, {1, 2, 3, 4, 5, 6, 7, 8},
      {6: DATE, 7: DATE, 8: DATE, 9: MONEY0, 10: MONEY0, 11: MONEY0, 12: MONEY0, 13: MONEY0, 14: MONEY0, 15: PCT,
@@ -115,13 +115,15 @@ for r in range(JR1, JR2 + 1):
     J[f"K{r}"] = f'={blank}SUMIFS(\'Change Orders\'!$D$5:$D$1004,\'Change Orders\'!$A$5:$A$1004,{a},\'Change Orders\'!$F$5:$F$1004,"Yes"))'
     J[f"L{r}"] = f'={blank}J{r}+K{r})'
     J[f"M{r}"] = f'={blank}SUMIFS({A_COST},{A_JOB},{a}))'
-    J[f"N{r}"] = f'={blank}L{r}-M{r})'
-    J[f"O{r}"] = f'={blank}IF(L{r}=0,"",N{r}/L{r}))'
+    st = f"$E{r}"
+    # Estimating: planned profit at the quote (contract less est. cost). Lost: blank. Otherwise contract less actual cost.
+    J[f"N{r}"] = f'={blank}IF({st}="Lost","",IF({st}="Estimating",L{r}-I{r},L{r}-M{r})))'
+    J[f"O{r}"] = f'={blank}IF(OR(L{r}=0,N{r}=""),"",N{r}/L{r}))'
     J[f"P{r}"] = f'={blank}SUMIFS({E_HRS},{E_JOB},{a}))'
     J[f"Q{r}"] = f'={blank}SUMIFS({A_HRS},{A_JOB},{a}))'
     J[f"R{r}"] = f'={blank}IF(OR(P{r}=0,Q{r}=0),"",Q{r}/P{r}-1))'
     J[f"S{r}"] = f'={blank}SUMIFS(Payments!$D$5:$D$1004,Payments!$A$5:$A$1004,{a}))'
-    J[f"T{r}"] = f'={blank}L{r}-S{r})'
+    J[f"T{r}"] = f'={blank}IF(OR({st}="Estimating",{st}="Lost"),"",L{r}-S{r}))'
 dv_list(J, "=Settings!$H$4:$H$8", f"E{JR1}:E{JR2}")
 J.conditional_formatting.add(f"O{JR1}:O{JR2}", CellIsRule(operator="lessThan", formula=[TARGET], font=Font(name=F, color="C00000", bold=True)))
 JOBIDS = f"Jobs!$A${JR1}:$A${JR2}"
@@ -170,7 +172,7 @@ dv_list(P, f"={JOBIDS}", "A5:A1004"); dv_list(P, "=Settings!$J$4:$J$6", "C5:C100
 # ---------------- History ----------------
 H = sheet("History", "Estimate History", "How your estimates compare with what really happened, from jobs marked Done. Estimates read the factor in column D and suggest padded hours.")
 header(H, 4, ["Phase", "Est. labor hours (Done jobs)", "Actual labor hours", "Actual ÷ estimated", "What it means",
-              "Est. materials cost", "Actual materials cost", "Materials actual ÷ est."], [22, 13, 13, 12, 34, 14, 14, 12])
+              "Est. materials cost (incl. tax)", "Actual materials cost (receipts)", "Materials actual ÷ est."], [22, 13, 13, 12, 34, 14, 14, 12])
 body(H, 5, 34, 8, set(), {2: HRS, 3: HRS, 4: '0.00"x"', 6: MONEY0, 7: MONEY0, 8: '0.00"x"'})
 E_STAT, A_STAT = "Estimates!$N$5:$N$3004", "Actuals!$J$5:$J$5004"
 for i, r in enumerate(range(5, 35)):
@@ -180,7 +182,7 @@ for i, r in enumerate(range(5, 35)):
     H[f"D{r}"] = f'=IF(OR($A{r}="",N($B{r})=0,N($C{r})=0),"",$C{r}/$B{r})'
     H[f"E{r}"] = (f'=IF($A{r}="","",IF($D{r}="","No finished jobs yet",IF($D{r}>1.05,"Takes "&TEXT($D{r}-1,"0%")&" longer than you estimate",'
                   f'IF($D{r}<0.95,"Takes "&TEXT(1-$D{r},"0%")&" less time than you estimate","On target"))))')
-    H[f"F{r}"] = f'=IF($A{r}="","",SUMIFS({E_COST},{E_PH},$A{r},{E_TYPE},"Material",{E_STAT},"Done"))'
+    H[f"F{r}"] = f'=IF($A{r}="","",(1+{TAX})*SUMIFS({E_COST},{E_PH},$A{r},{E_TYPE},"Material",{E_STAT},"Done"))'
     H[f"G{r}"] = f'=IF($A{r}="","",SUMIFS({A_COST},{A_PH},$A{r},{A_TYPE},"Material",{A_STAT},"Done"))'
     H[f"H{r}"] = f'=IF(OR($A{r}="",N($F{r})=0,N($G{r})=0),"",$G{r}/$F{r})'
 
@@ -192,7 +194,7 @@ R["A4"] = "Job ID"; R["A4"].font = BOLD
 R["B4"] = "JOB-002"; R["B4"].fill = INPUT; R["B4"].font = Font(name=F, size=11, bold=True, color="0000FF"); R["B4"].border = BOX
 dv_list(R, f"={JOBIDS}", "B4")
 summary = [("Client", "B"), ("Job", "C"), ("Status", "E"), ("Contract total", "L"), ("Actual cost to date", "M"),
-           ("Profit (so far, until Done)", "N"), ("Margin", "O"), ("Balance due", "T")]
+           ("Profit (planned while Estimating; so far until Done)", "N"), ("Margin", "O"), ("Balance due", "T")]
 for i, (lab, col) in enumerate(summary, 5):
     R[f"A{i}"] = lab; R[f"A{i}"].font = BF
     c = R[f"B{i}"]; c.value = f'=IFERROR(INDEX(Jobs!${col}${JR1}:${col}${JR2},MATCH($B$4,{JOBIDS},0)),"")'
@@ -205,7 +207,7 @@ for i, r in enumerate(range(hr + 1, hr + 31)):
     R[f"A{r}"] = f'=IF(Settings!$D${4+i}="","",Settings!$D${4+i})'
     R[f"B{r}"] = f'=IF($A{r}="","",SUMIFS({E_HRS},{E_JOB},$B$4,{E_PH},$A{r}))'
     R[f"C{r}"] = f'=IF($A{r}="","",SUMIFS({A_HRS},{A_JOB},$B$4,{A_PH},$A{r}))'
-    R[f"D{r}"] = f'=IF($A{r}="","",SUMIFS({E_COST},{E_JOB},$B$4,{E_PH},$A{r}))'
+    R[f"D{r}"] = f'=IF($A{r}="","",SUMIFS({E_COST},{E_JOB},$B$4,{E_PH},$A{r})+{TAX}*SUMIFS({E_COST},{E_JOB},$B$4,{E_PH},$A{r},{E_TYPE},"Material"))'
     R[f"E{r}"] = f'=IF($A{r}="","",SUMIFS({A_COST},{A_JOB},$B$4,{A_PH},$A{r}))'
     R[f"F{r}"] = f'=IF($A{r}="","",$E{r}-$D{r})'
     R[f"G{r}"] = f'=IF(OR($A{r}="",N($D{r})=0),"",$F{r}/$D{r})'
@@ -214,6 +216,7 @@ for i, r in enumerate(range(hr + 1, hr + 31)):
         R[f"{col}{r}"].number_format = fmt; R[f"{col}{r}"].font = BF; R[f"{col}{r}"].border = BOX; R[f"{col}{r}"].fill = AUTO
 t = hr + 31
 R[f"A{t}"] = "Total"; R[f"A{t}"].font = BOLD
+R[f"A{t+2}"] = "Est. cost includes sales tax on materials, so it compares directly with receipts in Actuals."; R[f"A{t+2}"].font = SUB
 for col, fmt in zip("BCDEF", [HRS, HRS, MONEY0, MONEY0, MONEY0]):
     R[f"{col}{t}"] = f"=SUM({col}{hr+1}:{col}{hr+30})"; R[f"{col}{t}"].font = BOLD; R[f"{col}{t}"].number_format = fmt
 R.conditional_formatting.add(f"F{hr+1}:F{hr+30}", CellIsRule(operator="greaterThan", formula=["0"], font=Font(name=F, color="C00000", bold=True)))
@@ -251,6 +254,9 @@ for m in range(1, 13):
     D[f"E{r}"] = f'=IF(C{r}=0,"",D{r}/C{r})'
     for col, fmt in zip("ABCDE", ["mmm yyyy", "0", MONEY0, MONEY0, PCT]):
         D[f"{col}{r}"].number_format = fmt; D[f"{col}{r}"].font = BF; D[f"{col}{r}"].border = BOX; D[f"{col}{r}"].fill = AUTO
+D["A12"] = "Done jobs with no finish date (left out of the months below)"; D["A12"].font = BF
+D["B12"] = f'=COUNTIFS({JE},"Done",{JH},"")'; D["B12"].number_format = "0"; D["B12"].font = BOLD; D["B12"].fill = AUTO; D["B12"].border = BOX
+D.conditional_formatting.add("B12", CellIsRule(operator="greaterThan", formula=["0"], font=Font(name=F, color="C00000", bold=True)))
 D[f"A{mr+13}"] = "Total"; D[f"A{mr+13}"].font = BOLD
 for col, fmt in zip("BCD", ["0", MONEY0, MONEY0]):
     D[f"{col}{mr+13}"] = f"=SUM({col}{mr+1}:{col}{mr+12})"; D[f"{col}{mr+13}"].number_format = fmt; D[f"{col}{mr+13}"].font = BOLD
@@ -270,7 +276,7 @@ lines = [
     ("5. The quote price appears on Jobs (Est. price). Won the job? Change its status to Won, then In progress. The estimate is now the job's budget: nothing to retype.", False),
     ("6. Actuals: log crew hours and receipts against the job and phase as you go. Change Orders: log every \"while you're at it\" and mark Yes when approved. Payments: log deposits and progress payments.", False),
     ("7. Job Report: pick the job to see estimate vs actual by phase. Red means over budget.", False),
-    ("8. When the job is finished, set its status to Done. History then learns how long each phase really takes you.", False),
+    ("8. When the job is finished, set its status to Done and fill in its Finish date (the Dashboard counts it in that month). History then learns how long each phase really takes you.", False),
     ("The part that pays for itself", True),
     ("History compares your estimated hours with actual hours on every Done job, by phase. Estimates shows that factor next to each labor line and suggests padded hours. After a few jobs, your quotes stop coming in low.", False),
     ("Colours and rules", True),
