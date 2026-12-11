@@ -31,4 +31,7 @@ These become features: a table that survives inserting and sorting, a light file
 
 ## Notes
 
+Buyer research: `stages/03_buyer/output/buyer.md` (run 1); recommended launch buyer is the small remodeler or trade who loses money on estimates.
+
+
 Shortlisted in run 1; G6 fails. Kyle picked it on 11 Dec 2026, to be sold through Etsy search and LinkedIn with no paid ads.
