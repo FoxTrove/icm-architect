@@ -1,6 +1,6 @@
-<!-- Kyle: paste the two live URLs here once both are up -->
+<!-- Both live 11 Dec 2026 -->
 Etsy listing: https://www.etsy.com/listing/4637990041/contractor-job-costing-spreadsheet (live 11 Dec 2026, shop TradeProfitSheets)
-Checkout page: (not live yet)
+Checkout page: https://foxtrovekyle.gumroad.com/l/job-costing-tracker (live 11 Dec 2026, Discover off)
 
 # Launch kit - Contractor Job Costing & Estimate Tracker, 11 Dec 2026
 
@@ -18,7 +18,7 @@ Buyer: small remodeler, handyman or trade, 1 to 5 people, losing money on estima
 | `images/04-dashboard.jpg` | photo 4: profit by month, money owed |
 | `images/05-inside.jpg` | photo 5: what you get, works in Excel and Google Sheets |
 
-**Use `images-3d/` for Etsy** (same five, tilted in 3D on a desk scene made in Higgsfield; the sheet is the real render, so every number is exact; built by `_tools/make_3d_images.js`). The flat originals in `images/` are the fallback.
+**Use `images-3d/` for Etsy** (plus `listing-video.mp4`, 14 s) (same five, tilted in 3D on a desk scene made in Higgsfield; the sheet is the real render, so every number is exact; built by `_tools/make_3d_images.js`). The flat originals in `images/` are the fallback.
 
 Images are 2700 x 2025 (4:3), under 1 MB each, built from the real file with sample jobs (rebuild: render scripts in the session scratchpad, numbers come from the workbook).
 
