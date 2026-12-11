@@ -1,5 +1,5 @@
 <!-- Kyle: paste the two live URLs here once both are up -->
-Etsy listing: (not live yet)
+Etsy listing: https://www.etsy.com/listing/4637990041/contractor-job-costing-spreadsheet (live 11 Dec 2026, shop TradeProfitSheets)
 Checkout page: (not live yet)
 
 # Launch kit - Contractor Job Costing & Estimate Tracker, 11 Dec 2026
