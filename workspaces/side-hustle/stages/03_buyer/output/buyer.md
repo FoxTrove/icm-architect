@@ -39,7 +39,7 @@ Cut: an "office spouse who does the paperwork" type has one quote (Aundrea, unde
 | can't judge before buying | "Not what I was looking for and cant really tell until you buy it" | Heidi, Jobspan, 3 stars |
 | one job at a time | "It's not multiproject" | Mariana, MightyTemplate |
 
-## Recommendation: launch to A
+## Launch buyer: A (chosen by Kyle, 11 Dec 2026)
 
 Type A is the buyer the leading shops sell to (MightyTemplate's Bid & Estimate Planner has the most reviews; Jobspan's estimate calculators). Their problem is the one Kyle is expert in: the gap between estimate and actual. B wants a homeowner's planner, a different product for later. C is heading to software; serve them with the multi-job feature but don't chase them.
 
